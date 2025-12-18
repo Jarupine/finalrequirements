@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Data Structures</title>
+<link rel="stylesheet" href="datastructures.css">
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="algorithms.html">Algorithms</a>
+  <a href="datastructures.html">Data Structures</a>
+  <a href="python.html">Python Code</a>
+</nav>
+
+<div class="container">
+<h2 class="page-title">Data Structures</h2>
+
+<!-- STACK -->
+<div class="row">
+<pre>
+STACK (LIFO)
+• Push – add element
+• Pop – remove last element
+• Last In, First Out
+
+Example:
+Push: A, B, C
+Pop: C
+Result: A, B
+</pre>
+
+<div class="run">
+<h3>Stack</h3>
+<div class="controls">
+  <input id="stackVal" placeholder="Enter value">
+  <button onclick="pushStack()">Push</button>
+  <button onclick="popStack()">Pop</button>
+  <button class="clear" onclick="clearOut(['stackVal'],'stackOut')">Clear</button>
+</div>
+<div class="output" id="stackOut"></div>
+</div>
+</div>
+
+<!-- QUEUE -->
+<div class="row">
+<pre>
+QUEUE (FIFO)
+• Enqueue – add element
+• Dequeue – remove first element
+• First In, First Out
+
+Example:
+Enqueue: 1,2,3
+Dequeue: 1
+Result: 2,3
+</pre>
+
+<div class="run">
+<h3>Queue</h3>
+<div class="controls">
+  <input id="queueVal" placeholder="Enter value">
+  <button onclick="enqueue()">Enqueue</button>
+  <button onclick="dequeue()">Dequeue</button>
+  <button class="clear" onclick="clearOut(['queueVal'],'queueOut')">Clear</button>
+</div>
+<div class="output" id="queueOut"></div>
+</div>
+</div>
+
+<!-- ARRAY -->
+<div class="row">
+<pre>
+ARRAY
+• Stores multiple values
+• Indexed structure
+
+Example:
+Input: 5,10,15
+Index: 0,1,2
+</pre>
+
+<div class="run">
+<h3>Array</h3>
+<div class="controls">
+  <input id="arrayInput" placeholder="e.g. 5,10,15">
+  <button onclick="showArray()">Show</button>
+  <button class="clear" onclick="clearOut(['arrayInput'],'arrayOut')">Clear</button>
+</div>
+<div class="output" id="arrayOut"></div>
+</div>
+</div>
+
+<!-- TREE -->
+<div class="row">
+<pre>
+TREE TRAVERSAL
+• Inorder (Left, Root, Right)
+• Preorder (Root, Left, Right)
+• Postorder (Left, Right, Root)
+
+Example:
+Input: 4,2,5,1,3
+</pre>
+
+<div class="run">
+<h3>Tree Traversal</h3>
+<div class="controls">
+  <input id="treeInput" placeholder="4,2,5,1,3">
+  <button onclick="treeTraversal()">Run</button>
+  <button class="clear" onclick="clearOut(['treeInput'],'treeOut')">Clear</button>
+</div>
+<div class="output" id="treeOut"></div>
+</div>
+</div>
+
+</div>
+
+<script>
+let stack = [];
+let queue = [];
+
+/* CLEAR */
+function clearOut(inputs, output){
+  inputs.forEach(id => document.getElementById(id).value = "");
+  document.getElementById(output).innerText = "";
+}
+
+/* STACK */
+function pushStack(){
+  if(stackVal.value==="") return;
+  stack.push(stackVal.value);
+  stackOut.innerText = "Stack: " + stack.join(", ");
+}
+
+function popStack(){
+  stack.pop();
+  stackOut.innerText = "Stack: " + stack.join(", ");
+}
+
+/* QUEUE */
+function enqueue(){
+  if(queueVal.value==="") return;
+  queue.push(queueVal.value);
+  queueOut.innerText = "Queue: " + queue.join(", ");
+}
+
+function dequeue(){
+  queue.shift();
+  queueOut.innerText = "Queue: " + queue.join(", ");
+}
+
+/* ARRAY */
+function showArray(){
+  let arr = arrayInput.value.split(",");
+  arrayOut.innerText = "Array Elements: " + arr.join(", ");
+}
+
+/* TREE */
+function treeTraversal(){
+  let arr = treeInput.value.split(",").map(Number);
+  let inorder = [...arr].sort((a,b)=>a-b);
+  let preorder = arr;
+  let postorder = [...arr].reverse();
+
+  treeOut.innerText =
+    "Inorder: " + inorder.join(", ") + "\n" +
+    "Preorder: " + preorder.join(", ") + "\n" +
+    "Postorder: " + postorder.join(", ");
+}
+</script>
+
+</body>
+</html>

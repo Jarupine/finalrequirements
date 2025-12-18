@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Python Implementations</title>
+<link rel="stylesheet" href="algorithms.css">
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="algorithms.html">Algorithms</a>
+  <a href="datastructures.html">Data Structures</a>
+  <a href="python.html">Python Code</a>
+</nav>
+
+<div class="container">
+<h2 class="page-title">Python Implementation of Data Structures</h2>
+
+<!-- ARRAY -->
+<div class="row">
+<pre>
+ARRAY (Python)
+
+arr = [5, 10, 15]
+print(arr)
+print(arr[0])   # Access first element
+</pre>
+
+<div class="run">
+<h3>Explanation</h3>
+<p>Stores multiple values using index.</p>
+</div>
+</div>
+
+<!-- STACK -->
+<div class="row">
+<pre>
+STACK (LIFO) - Python
+
+stack = []
+
+stack.append(10)   # push
+stack.append(20)
+stack.pop()        # pop
+
+print(stack)
+</pre>
+
+<div class="run">
+<h3>Explanation</h3>
+<p>Last In, First Out structure.</p>
+</div>
+</div>
+
+<!-- INFIX PREFIX POSTFIX -->
+<div class="row">
+<pre>
+INFIX / PREFIX / POSTFIX (Python)
+
+# Infix to Postfix example
+def infix_to_postfix(expr):
+    stack = []
+    output = ""
+    precedence = {'+':1,'-':1,'*':2,'/':2}
+
+    for ch in expr:
+        if ch.isalnum():
+            output += ch
+        else:
+            while stack and precedence.get(ch,0) <= precedence.get(stack[-1],0):
+                output += stack.pop()
+            stack.append(ch)
+
+    while stack:
+        output += stack.pop()
+
+    return output
+
+print(infix_to_postfix("A+B"))
+</pre>
+
+<div class="run">
+<h3>Explanation</h3>
+<p>Converts infix expression to postfix.</p>
+</div>
+</div>
+
+<!-- QUEUE -->
+<div class="row">
+<pre>
+QUEUE (FIFO) - Python
+
+queue = []
+
+queue.append(1)   # enqueue
+queue.append(2)
+queue.pop(0)      # dequeue
+
+print(queue)
+</pre>
+
+<div class="run">
+<h3>Explanation</h3>
+<p>First In, First Out structure.</p>
+</div>
+</div>
+
+<!-- TREE -->
+<div class="row">
+<pre>
+TREE TRAVERSAL (Python)
+
+class Node:
+    def __init__(self, val):
+        self.left = None
+        self.right = None
+        self.val = val
+
+def inorder(root):
+    if root:
+        inorder(root.left)
+        print(root.val, end=" ")
+        inorder(root.right)
+
+def preorder(root):
+    if root:
+        print(root.val, end=" ")
+        preorder(root.left)
+        preorder(root.right)
+
+def postorder(root):
+    if root:
+        postorder(root.left)
+        postorder(root.right)
+        print(root.val, end=" ")
+
+root = Node(1)
+root.left = Node(2)
+root.right = Node(3)
+
+inorder(root)
+preorder(root)
+postorder(root)
+</pre>
+
+<div class="run">
+<h3>Explanation</h3>
+<p>Inorder, Preorder, and Postorder traversal.</p>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>

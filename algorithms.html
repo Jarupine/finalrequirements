@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Algorithms</title>
+<link rel="stylesheet" href="algorithms.css">
+</head>
+
+<body>
+
+<nav>
+  <a href="index.html">Home</a>
+  <a href="algorithms.html">Algorithms</a>
+  <a href="datastructures.html">Data Structures</a>
+  <a href="python.html">Python Code</a>
+</nav>
+
+<div class="container">
+<h2 class="page-title">Algorithms & Pseudocode</h2>
+
+<!-- 1 ADD -->
+<div class="row">
+<pre>
+1. Add Two Numbers
+START
+INPUT A, B
+SUM = A + B
+PRINT SUM
+END
+
+Example:
+A = 1
+B = 2
+Output: 3
+</pre>
+
+<div class="run">
+<h3>Add Two Numbers</h3>
+<div class="controls">
+  <input id="a" type="number" placeholder="Enter A">
+  <input id="b" type="number" placeholder="Enter B">
+  <button onclick="add()">Run</button>
+  <button class="clear" onclick="clearOut(['a','b'],'r1')">Clear</button>
+</div>
+<div class="output" id="r1"></div>
+</div>
+</div>
+
+<!-- 2 MAX -->
+<div class="row">
+<pre>
+2. Find Maximum
+START
+INPUT ARRAY
+SET MAX
+COMPARE ELEMENTS
+PRINT MAX
+END
+
+Example:
+Input: 3,7,2,9
+Output: 9
+</pre>
+
+<div class="run">
+<h3>Find Maximum</h3>
+<div class="controls">
+  <input id="maxArr" placeholder="e.g. 3,7,2,9">
+  <button onclick="findMax()">Run</button>
+  <button class="clear" onclick="clearOut(['maxArr'],'r2')">Clear</button>
+</div>
+<div class="output" id="r2"></div>
+</div>
+</div>
+
+<!-- 3 EVEN ODD -->
+<div class="row">
+<pre>
+3. Even or Odd
+START
+INPUT N
+IF N MOD 2 = 0
+ PRINT EVEN
+ELSE
+ PRINT ODD
+END
+
+Example:
+Input: 5
+Output: ODD
+</pre>
+
+<div class="run">
+<h3>Even or Odd</h3>
+<div class="controls">
+  <input id="eo" type="number" placeholder="Enter number">
+  <button onclick="evenOdd()">Run</button>
+  <button class="clear" onclick="clearOut(['eo'],'r3')">Clear</button>
+</div>
+<div class="output" id="r3"></div>
+</div>
+</div>
+
+<!-- 4 FACTORIAL -->
+<div class="row">
+<pre>
+4. Factorial
+START
+INPUT N
+FACT = 1
+FOR I = 1 TO N
+ FACT = FACT * I
+END
+PRINT FACT
+END
+
+Example:
+Input: 5
+Output: 120
+</pre>
+
+<div class="run">
+<h3>Factorial</h3>
+<div class="controls">
+  <input id="fact" type="number" placeholder="Enter number">
+  <button onclick="factorial()">Run</button>
+  <button class="clear" onclick="clearOut(['fact'],'r4')">Clear</button>
+</div>
+<div class="output" id="r4"></div>
+</div>
+</div>
+
+<!-- 5 LINEAR SEARCH -->
+<div class="row">
+<pre>
+5. Linear Search
+START
+INPUT ARRAY, KEY
+SEARCH KEY
+PRINT POSITION
+END
+
+Example:
+Array: 1,4,6,8
+Key: 6
+Output: Index 2
+</pre>
+
+<div class="run">
+<h3>Linear Search</h3>
+<div class="controls">
+  <input id="lsArr" placeholder="e.g. 1,4,6,8">
+  <input id="lsKey" placeholder="Key">
+  <button onclick="linearSearch()">Run</button>
+  <button class="clear" onclick="clearOut(['lsArr','lsKey'],'r5')">Clear</button>
+</div>
+<div class="output" id="r5"></div>
+</div>
+</div>
+
+<!-- 6 BUBBLE SORT -->
+<div class="row">
+<pre>
+6. Bubble Sort
+START
+INPUT ARRAY
+SORT ARRAY
+PRINT ARRAY
+END
+
+Example:
+Input: 4,3,1,2
+Output: 1,2,3,4
+</pre>
+
+<div class="run">
+<h3>Bubble Sort</h3>
+<div class="controls">
+  <input id="bsArr" placeholder="e.g. 4,3,1,2">
+  <button onclick="bubbleSort()">Run</button>
+  <button class="clear" onclick="clearOut(['bsArr'],'r6')">Clear</button>
+</div>
+<div class="output" id="r6"></div>
+</div>
+</div>
+
+<!-- 7 REVERSE -->
+<div class="row">
+<pre>
+7. Reverse String
+START
+INPUT STRING
+REVERSE STRING
+PRINT STRING
+END
+
+Example:
+Input: hello
+Output: olleh
+</pre>
+
+<div class="run">
+<h3>Reverse String</h3>
+<div class="controls">
+  <input id="rs" placeholder="e.g. hello">
+  <button onclick="reverseString()">Run</button>
+  <button class="clear" onclick="clearOut(['rs'],'r7')">Clear</button>
+</div>
+<div class="output" id="r7"></div>
+</div>
+</div>
+
+<!-- 8 PALINDROME -->
+<div class="row">
+<pre>
+8. Palindrome
+START
+INPUT STRING
+IF STRING = REVERSE STRING
+ PRINT PALINDROME
+ELSE
+ PRINT NOT PALINDROME
+END
+
+Example:
+Input: level
+Output: PALINDROME
+</pre>
+
+<div class="run">
+<h3>Palindrome</h3>
+<div class="controls">
+  <input id="pal" placeholder="e.g. level">
+  <button onclick="palindrome()">Run</button>
+  <button class="clear" onclick="clearOut(['pal'],'r8')">Clear</button>
+</div>
+<div class="output" id="r8"></div>
+</div>
+</div>
+
+<!-- 9 AVERAGE -->
+<div class="row">
+<pre>
+9. Average
+START
+INPUT NUMBERS
+SUM / COUNT
+PRINT AVERAGE
+END
+
+Example:
+Input: 2,4,6
+Output: 4
+</pre>
+
+<div class="run">
+<h3>Average</h3>
+<div class="controls">
+  <input id="avgArr" placeholder="e.g. 2,4,6">
+  <button onclick="average()">Run</button>
+  <button class="clear" onclick="clearOut(['avgArr'],'r9')">Clear</button>
+</div>
+<div class="output" id="r9"></div>
+</div>
+</div>
+
+<!-- 10 FIB -->
+<div class="row">
+<pre>
+10. Fibonacci
+START
+INPUT N
+PRINT SERIES
+END
+
+Example:
+Input: 5
+Output: 0,1,1,2,3
+</pre>
+
+<div class="run">
+<h3>Fibonacci</h3>
+<div class="controls">
+  <input id="fib" type="number" placeholder="Enter N">
+  <button onclick="fibonacci()">Run</button>
+  <button class="clear" onclick="clearOut(['fib'],'r10')">Clear</button>
+</div>
+<div class="output" id="r10"></div>
+</div>
+</div>
+
+</div>
+
+<script>
+function clearOut(inputs, output){
+  inputs.forEach(id => document.getElementById(id).value = "");
+  document.getElementById(output).innerText = "";
+}
+
+function add(){ r1.innerText = Number(a.value)+Number(b.value); }
+function findMax(){ r2.innerText = Math.max(...maxArr.value.split(",").map(Number)); }
+function evenOdd(){ r3.innerText = eo.value%2==0?"EVEN":"ODD"; }
+function factorial(){ let n=fact.value,f=1; for(let i=1;i<=n;i++)f*=i; r4.innerText=f; }
+function linearSearch(){ let a=lsArr.value.split(","); r5.innerText = "Index: " + a.indexOf(lsKey.value); }
+function bubbleSort(){ let a=bsArr.value.split(",").map(Number);
+for(let i=0;i<a.length;i++)for(let j=0;j<a.length-1;j++)if(a[j]>a[j+1])[a[j],a[j+1]]=[a[j+1],a[j]];
+r6.innerText=a.join(", "); }
+function reverseString(){ r7.innerText=rs.value.split("").reverse().join(""); }
+function palindrome(){ let s=pal.value; r8.innerText=s===s.split("").reverse().join("")?"PALINDROME":"NOT PALINDROME"; }
+function average(){ let a=avgArr.value.split(",").map(Number); r9.innerText=a.reduce((x,y)=>x+y)/a.length; }
+function fibonacci(){ let n=fib.value,a=0,b=1,res=[]; for(let i=0;i<n;i++){res.push(a);[a,b]=[b,a+b];} r10.innerText=res.join(", "); }
+</script>
+
+</body>
+</html>
